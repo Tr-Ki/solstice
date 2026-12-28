@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#DCD9D0" />
+    <meta
+      name="description"
+      content="SOLSTICE — Bàn làm việc sâu & điều phối năng lượng cá nhân theo nhịp sinh học 24 giờ."
+    />
+    <title>SOLSTICE — Bàn Làm Việc Sâu &amp; Điều Phối Năng Lượng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var mode = 'auto';
+          var raw = window.localStorage && window.localStorage.getItem('solstice.field-desk.v1');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && (parsed.lightingMode === 'daylight' || parsed.lightingMode === 'studio' || parsed.lightingMode === 'auto')) {
+              mode = parsed.lightingMode;
+            }
+          }
+          var now = new Date();
+          var h = (now.getHours() * 60 + now.getMinutes()) / 60;
+          var isNight = h < 5.5 || h >= 18.75;
+          var theme = mode === 'daylight' ? 'daylight' : mode === 'studio' ? 'studio' : isNight ? 'studio' : 'daylight';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme === 'studio' ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'studio' ? '#0D0E10' : '#DCD9D0');
+        } catch (_e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
