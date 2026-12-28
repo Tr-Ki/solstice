@@ -1,136 +1,136 @@
 # SOLSTICE
 
-**Bàn làm việc sâu & điều phối năng lượng cá nhân** — chạy hoàn toàn trên trình duyệt, không cần tài khoản, không cần mạng.
+**Personal deep work desk & circadian energy orchestrator** — runs entirely in the browser, with no account required and full offline support.
 
-SOLSTICE giúp bạn xếp việc quan trọng vào đúng khung giờ đầu óc minh mẫn nhất trong ngày, khóa một mục tiêu duy nhất cho mỗi phiên, và giữ bạn khỏi xao nhãng trong lúc làm. Giao diện lấy cảm hứng từ thiết bị phần cứng (Braun, Teenage Engineering), với núm vặn, màn hình sóng và đèn LED thay cho kiểu web quen thuộc.
+SOLSTICE helps you schedule your most demanding work during your natural peak focus hours, lock a single target per session, and stay shielded from distractions while you work. Its interface draws inspiration from tactile hardware instruments (Braun, Teenage Engineering), featuring rotary knobs, a live oscilloscope, and LED indicators instead of generic web cards.
 
-![Chế độ Bàn sáng](docs/daylight.png)
+![Daylight theme](docs/daylight.png)
 
-![Chế độ Phòng tối, đang khóa một phiên](docs/studio.png)
+![Studio dark theme with an active locked session](docs/studio.png)
 
-## Mục lục
+## Table of Contents
 
-- [Tính năng](#tính-năng)
-- [Phím tắt](#phím-tắt)
-- [Cài đặt và chạy](#cài-đặt-và-chạy)
-- [Kiểm thử](#kiểm-thử)
-- [Cấu trúc mã nguồn](#cấu-trúc-mã-nguồn)
-- [Dữ liệu và quyền riêng tư](#dữ-liệu-và-quyền-riêng-tư)
-- [Trợ năng](#trợ-năng)
-- [Giới hạn đã biết](#giới-hạn-đã-biết)
+- [Features](#features)
+- [Keyboard Shortcuts](#keyboard-shortcuts)
+- [Getting Started](#getting-started)
+- [Testing](#testing)
+- [Project Structure](#project-structure)
+- [Data & Privacy](#data--privacy)
+- [Accessibility](#accessibility)
+- [Known Limitations](#known-limitations)
 
-## Tính năng
+## Features
 
-### 1. Vòng cung nhịp sinh học 24 giờ
-- Vòng giờ 24h (12:00 ở đỉnh, 00:00 ở đáy). Kéo-thả để dời phiên, kéo núm cuối để đổi độ dài, mỗi nấc 15 phút.
-- Mỗi phiên có một mục tiêu duy nhất. Bấm **Khóa mục tiêu & bắt đầu phiên** thì mục tiêu không sửa được nữa và đồng hồ đếm ngược chạy theo giờ thật (vẫn đúng khi tab bị đưa xuống nền).
-- Hiển thị độ khớp sinh học của từng khung giờ, tạm dừng, kéo dài hoặc rút ngắn phiên, và đóng dấu khi hoàn thành.
-- Dải bầu trời 24h phía trên có mặt trời, mặt trăng và sao chạy theo giờ thật. Kéo ngang để xem ánh sáng và nhịp sinh học ở giờ khác.
+### 1. 24-Hour Circadian Arc & Single-Target Focus Lock
+- 24-hour Heliodon dial (`12:00` noon at the top, `00:00` midnight at the bottom). Drag sessions to reschedule or pull the end handle to resize in 15-minute steps.
+- Each session locks exactly one goal. Engaging **Focus Lock** makes the goal read-only and runs a wall-clock-accurate countdown (stays accurate even when the tab is backgrounded).
+- Shows circadian alignment score per time slot, pause/extend/shorten controls, and a completion stamp when finished.
+- Live 24-hour **Celestial Hero** sky bar overhead with sun, moon, and stars synced to real time — scrub horizontally to preview lighting and energy levels at any hour.
 
-### 2. Bàn trộn âm thanh tổng hợp
-- Âm thanh được tạo trực tiếp bằng Web Audio API, không dùng file nhạc, không quảng cáo, chạy được khi mất mạng.
-- Bốn kênh: **Mưa trên kính**, **Sóng tập trung** (Theta 6 Hz, Alpha 10 Hz, Beta 14 Hz, hai tai), **Quán cà phê**, **Đĩa than**.
-- Bốn núm vặn có tiếng tick và quán tính khi kéo. Bàn cảm ứng 2D cho phép chỉnh cả bốn núm cùng lúc bằng một điểm kéo.
-- Màn hình sóng có ba chế độ: **Sóng âm**, **Phổ tần**, **Giao thoa XY** (Lissajous). Có sẵn bốn bối cảnh: Mưa đêm, Tập trung sâu, Quán sáng, Phòng thu.
+### 2. Real-Time Synthesized Sound Mixer
+- Generates sound procedurally with the **Web Audio API** — no audio file loops, no ads, works completely offline.
+- Four channels: **Rain on Glass**, **Focus Waves** (binaural Theta 6 Hz, Alpha 10 Hz, Beta 14 Hz), **Cafe Ambience**, and **Vinyl Crackle**.
+- Four mechanical rotary knobs with click detents and drag inertia, plus a **2D Acoustic XY Pad** to blend all four channels simultaneously.
+- Three-mode OLED oscilloscope: **Waveform**, **Spectrum**, and **XY Lissajous**. Includes four quick presets: Night Rain, Deep Focus, Morning Cafe, and Studio.
 
-### 3. Hộp bắt ý nghĩ và bảng nháp
-- Đang làm mà nảy ra việc khác: bấm `Ctrl+K`, ghi lại, rồi quay về việc chính. Sau đó bạn có thể đưa ý nghĩ ra bảng nháp.
-- Bảng nháp có thẻ ghi chú, danh sách bước và nhánh tư duy. Thẻ kéo có quán tính, tự bắt vạch căn hàng. Nối, đổi tên và ngắt dây giữa các thẻ. **Sắp xếp gọn** bố trí lại theo cấu trúc sơ đồ.
-- Sao lưu và nạp lại bằng tệp `.json`.
+### 3. Thought Catcher & Spatial Scratchpad
+- When a stray thought pops up, hit `Ctrl+K`, capture it instantly, and return to your locked task. Promote captured items onto the scratchpad whenever you are ready.
+- Spatial scratchpad with note cards, checklists, and mind-map nodes. Cards drag with smooth inertia and magnetic alignment guides. Wire, relabel, and disconnect Bezier cables between cards, and click **Auto-Arrange** to lay out the graph cleanly.
+- Export and import `.json` backups anytime.
 
-### 4. Bảng lệnh và hướng dẫn
-- Bảng lệnh (`/` hoặc `Ctrl+J`) tìm không cần gõ dấu, kèm danh sách phím tắt.
-- Hướng dẫn tương tác 4 bước cho lần dùng đầu, mở lại bằng `?`.
+### 4. Command Palette & Guided Tour
+- Accent-insensitive Vietnamese/English command palette (`/` or `Ctrl+J`) with an integrated keyboard shortcuts reference.
+- Interactive 4-step first-run guided tour (re-open anytime with `?`).
 
-### 5. Cửa sổ nổi
-Dùng Document Picture-in-Picture để ghim bảng điều khiển nhỏ lên trên mọi ứng dụng khác. Trình duyệt không hỗ trợ thì chuyển sang bảng nổi trong trang.
+### 5. Floating Mini Controller
+Uses the **Document Picture-in-Picture API** to pin a compact controller above all other desktop apps. Falls back gracefully to an in-page floating HUD on browsers without Document PiP support.
 
-### 6. Biên lai năng lượng
-Cuối ngày, web tạo phiếu tổng kết gồm tổng thời gian sâu, độ khớp sinh học, số ý nghĩ đã chặn, biểu đồ 24h, nhật ký các phiên và ghi chú của bạn. Tải về dạng PNG 1080 px hoặc in ra.
+### 6. Daily Energy Receipt
+Generates a crisp end-of-day summary receipt showing total deep-work time, circadian alignment, distractions caught, a 24-hour energy histogram, session log, and personal reflection note. Export as a **1080 px PNG** or print directly (`Ctrl+P`).
 
-![Biên lai năng lượng](docs/receipt.png)
+![Daily Energy Receipt](docs/receipt.png)
 
-### 7. Ba chế độ giao diện
-**Theo nắng** (tự đổi theo giờ), **Bàn sáng** và **Phòng tối**.
+### 7. Three Lighting Themes
+**Solar Auto** (tracks real daylight), **Daylight Desk**, and **Studio Dark**.
 
-![Bảng lệnh](docs/command-palette.png)
+![Command Palette](docs/command-palette.png)
 
-## Phím tắt
+## Keyboard Shortcuts
 
-| Phím | Tác dụng |
+| Key | Action |
 | --- | --- |
-| `Ctrl+K` | Mở hộp bắt ý nghĩ |
-| `/` hoặc `Ctrl+J` | Mở bảng lệnh |
-| `?` | Bật hướng dẫn tương tác |
-| `Alt+L` | Khóa hoặc tạm dừng phiên đang chọn |
-| `Alt+S` | Bật/tắt âm thanh tổng hợp |
-| `Alt+R` | Mở biên lai ngày |
-| `Esc` | Đóng hộp thoại đang mở |
+| `Ctrl+K` | Open Thought Catcher |
+| `/` or `Ctrl+J` | Open Command Palette |
+| `?` | Toggle interactive guided tour |
+| `Alt+L` | Lock or pause the selected session |
+| `Alt+S` | Toggle synthesized audio engine |
+| `Alt+R` | Open Daily Energy Receipt |
+| `Esc` | Close active dialog |
 
-## Cài đặt và chạy
+## Getting Started
 
-Cần Node.js 20 trở lên.
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
-npm run dev        # mở http://127.0.0.1:5173
-npm run build      # kiểm tra kiểu TypeScript và đóng gói vào dist/
-npm run preview    # xem thử bản đã đóng gói
+npm run dev        # Open http://127.0.0.1:5173
+npm run build      # Type-check TypeScript and bundle into dist/
+npm run preview    # Preview the production build
 ```
 
-## Kiểm thử
+## Testing
 
 ```bash
 npm run lint       # oxlint
-npm test           # Vitest, kiểm thử đơn vị và tích hợp
-npm run test:e2e   # Playwright điều khiển Chrome thật
+npm test           # Vitest unit & integration tests
+npm run test:e2e   # Playwright driving real Google Chrome
 ```
 
-Kiểm thử E2E cần Google Chrome đã cài trên máy và server dev đang chạy ở `http://127.0.0.1:5173`. Bộ kiểm thử gồm cả kéo cung giờ, khóa mục tiêu, gõ từng phím trong hộp thoại, Picture-in-Picture thật, xuất PNG, và kiểm tra tràn ngang ở các độ rộng 1440, 1024, 768 và 320 px.
+The E2E suite requires Google Chrome and a running dev server at `http://127.0.0.1:5173`. It verifies arc dragging, Focus Lock immutability, sequential keystroke typing inside modals, real Document Picture-in-Picture, PNG receipt exports, and zero horizontal overflow at `1440`, `1024`, `768`, and `320 px`.
 
-## Cấu trúc mã nguồn
+## Project Structure
 
-```
+```text
 src/
-  App.tsx                    trạng thái chung, đồng hồ, phím tắt
+  App.tsx                    Root state, wall-clock timer, global shortcuts
   components/
-    CelestialHero/           dải bầu trời 24h
-    CircadianArc/            vòng cung giờ và khóa mục tiêu
-    SoundSynth/              núm vặn, màn hình sóng, bàn cảm ứng 2D
-    ThoughtCatcher/          hộp bắt ý nghĩ
-    SpatialScratchpad/       bảng nháp thẻ và dây nối
-    CommandPalette/          bảng lệnh
-    GuidedTour/              hướng dẫn lần đầu
-    CompletionSeal/          hiệu ứng khi hoàn thành phiên
-    FloatingMiniController/  cửa sổ nổi
-    EnergyReceipt/           biên lai ngày
-    HeaderChassis/           thanh đầu trang
+    CelestialHero/           24h sky scrubber
+    CircadianArc/            Heliodon dial & Focus Lock
+    SoundSynth/              Rotary knobs, oscilloscope, 2D XY pad
+    ThoughtCatcher/          Quick distraction capture modal & tray
+    SpatialScratchpad/       Draggable cards & Bezier cable graph
+    CommandPalette/          Quick command search & shortcuts modal
+    GuidedTour/              4-step interactive onboarding
+    CompletionSeal/          Session completion seal feedback
+    FloatingMiniController/  Document PiP & in-page HUD
+    EnergyReceipt/           Receipt preview modal
+    HeaderChassis/           Top hardware bar
   lib/
-    audioEngine.ts           tổng hợp âm thanh Web Audio
-    circadian.ts             tính toán cung giờ, độ khớp sinh học
-    receiptRenderer.ts       vẽ biên lai lên canvas
-    storage.ts               lưu và kiểm tra dữ liệu cục bộ
-    haptics.ts               rung phản hồi
-  __tests__/                 kiểm thử Vitest
-tests/e2e.mjs                kiểm thử Chrome thật
+    audioEngine.ts           Procedural Web Audio synthesis
+    circadian.ts             Arc geometry & alignment scoring
+    receiptRenderer.ts       1080 px HTML5 Canvas receipt exporter
+    storage.ts               Local storage validation & hydration
+    haptics.ts               Tactile sound ticks & vibration
+  __tests__/                 Vitest test suite
+tests/e2e.mjs                Real Chrome Playwright E2E suite
 ```
 
-Công nghệ: React 19, TypeScript, Vite, Vitest, Playwright và lucide-react.
+Built with React 19, TypeScript, Vite, Vitest, Playwright, and `lucide-react`.
 
-## Dữ liệu và quyền riêng tư
+## Data & Privacy
 
-Mọi dữ liệu nằm trong `localStorage` của trình duyệt. SOLSTICE không gửi gì lên máy chủ và không dùng theo dõi. Xóa dữ liệu trình duyệt thì dữ liệu mất, nên hãy dùng nút **Sao lưu** trong bảng nháp nếu cần giữ lại. Nút **Đặt lại bàn mẫu** hỏi xác nhận hai bước và có **Hoàn tác**.
+All data is stored locally in browser `localStorage`. SOLSTICE sends nothing to any server and includes no tracking or analytics. Clearing site data removes your workspace, so use **Backup** in the scratchpad to keep a `.json` copy. **Reset Demo Desk** uses two-step confirmation with **Undo**.
 
-## Trợ năng
+## Accessibility
 
-- Dùng được hoàn toàn bằng bàn phím, hộp thoại giữ và trả lại tiêu điểm đúng cách.
-- Tôn trọng `prefers-reduced-motion`: tắt hiệu ứng chuyển động và rung phản hồi.
-- Kiểm tra tự động bằng axe-core ở cả hai giao diện sáng và tối, không báo vi phạm.
-- Chưa thử với trình đọc màn hình thật (NVDA, VoiceOver).
+- Fully keyboard operable with proper modal focus trapping and restoration.
+- Respects `prefers-reduced-motion` (disables heavy animations and vibration).
+- Passed automated `axe-core` checks across both Daylight and Studio themes and open modals with zero violations.
+- Not yet tested with real screen readers (NVDA, VoiceOver).
 
-## Giới hạn đã biết
+## Known Limitations
 
-- Document Picture-in-Picture chỉ có trên trình duyệt nền Chromium. Trình duyệt khác dùng bảng nổi trong trang.
-- Âm thanh mới được kiểm tra bằng số liệu, chưa nghe thử bằng tai trên loa thật.
-- Trên màn hình rất hẹp (320 px), bảng nháp cuộn ngang bên trong khung của nó.
-- Lần tải đầu khi không có mạng và chưa có phông trong bộ nhớ đệm sẽ dùng phông hệ thống thay cho IBM Plex.
+- Document Picture-in-Picture is only supported on Chromium-based browsers; others fall back to an in-page floating HUD.
+- Synthesized audio has been verified programmatically via live `AnalyserNode` telemetry, not yet auditioned on physical speakers.
+- At very narrow viewports (`320 px`), the spatial scratchpad scrolls horizontally inside its viewport frame.
+- First load while completely offline without cached Google Fonts falls back to system fonts instead of IBM Plex.
